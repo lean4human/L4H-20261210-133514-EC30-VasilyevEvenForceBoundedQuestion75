@@ -24,6 +24,30 @@
           "value": "本题问的是，将平移后的科拉茨映射在任意选定位置的上升步改为下降步，是否仍能保证所有轨道有界。按命题 2.3(c)，这等价于图 $G_{\\langle\\varnothing,2P\\rangle}$ 中没有无限简单有向路径。该图保留每个顶点的下降边和每个偶数顶点的上升边。若答案为肯定，则通常的科拉茨映射没有发散轨道。"
         }
       },
+      "review": {
+        "boundary_cases": "The start one and the empty and full subsets are admissible. Both steps preserve positivity, and time zero forces the bound to include the starting value.",
+        "correspondence": {
+          "conclusion": "Each resulting orbit has some natural upper bound that works at all natural times. The resulting proposition answers the even-family question affirmatively.",
+          "correspondence": "The two arithmetic definitions compute the respective ceilings, positive starts stay positive, and finite range for a deterministic orbit is equivalent to eventual periodicity.",
+          "definitions": "The paper defines T S by the ceiling up-step and down-step on page 2. Page 8 defines force-boundedness by boundedness for every subset of B.",
+          "hypotheses": "The set S can be any subset of the positive even integers. The initial value can be any positive integer. The premises add no cutoff or regularity condition.",
+          "reviewer": "site-review-_W1MPJRRf5ron89gUkApwyOSxl-Dxc4tcoB9q04a7kY",
+          "scope": "This review covers the even-family subquestion on page 33. The arbitrary-set classification on page 32 and the odd-family existence question on page 33 have their own source coordinates.",
+          "source_statement": "The source is Oleg Vasilyev, arXiv:2611.20344v2, §7 Families, page 33, which asks whether the positive even integers are force-bounded."
+        },
+        "dependencies": "The frozen file imports Mathlib.Data.Set.Basic and Mathlib.Logic.Function.Iterate. Proposition 2.3 is used for the mathematical graph interpretation in the review.",
+        "domains": "The paper’s positive integers are the positive part of Lean ℕ. The positive-even predicate also tests remainder modulo two. Orbit bounds and indices use all of Lean ℕ.",
+        "evidence": {
+          "audit_sha256": "b4f71feae41b0183a999a1f45a2ccbb5d1d560a8da667e138b3fac30179e7817",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d076dad5515d2f2f23313a1c2feca8cff23b0c9fbb08bf49567a3087bdcb7167"
+        },
+        "nonvacuity": "The admitted pure down map and full even map already provide distinct dynamics. The bound must hold at every time on each trajectory separately.",
+        "preparer": "site-publication-a7c8784ea049b3e807cfdd2bdcb11ea6023445c4",
+        "reviewer": "site-review-_W1MPJRRf5ron89gUkApwyOSxl-Dxc4tcoB9q04a7kY",
+        "source_sha256": "dafc910d8304d687fe2c7027775a72f3015f58012b797da3465624b6b1729c74",
+        "target_digest": "ca7575031c516c296cd84be42cc52770af3f267903ddb4117e44f5b6bf2ae857"
+      },
       "source": {
         "authors": [
           "Oleg Vasilyev"
@@ -34,7 +58,7 @@
         "revision": "a7c8784ea049b3e807cfdd2bdcb11ea6023445c4",
         "sha256": "dafc910d8304d687fe2c7027775a72f3015f58012b797da3465624b6b1729c74"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ca7575031c516c296cd84be42cc52770af3f267903ddb4117e44f5b6bf2ae857"
     }
   }
