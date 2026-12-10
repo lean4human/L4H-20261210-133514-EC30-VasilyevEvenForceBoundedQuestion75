@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133514-EC30-VasilyevEvenForceBoundedQuestion75",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the set $2P$ of positive even integers force-bounded? In other words, does every $S\\subseteq 2P$ give a bounded orbit from every positive starting point? The proposition in question is\n$$\n\\forall S\\subseteq 2P,\\quad\\forall x\\in P,\\quad\n\\exists M\\in\\mathbb N_0,\\quad\\forall n\\in\\mathbb N_0,\\quad T_S^n(x)\\le M.\n$$",
+          "title": "Vasilyev’s Question 7.5 on whether the even numbers are force-bounded",
+          "value": "The question asks whether boundedness holds for every way of replacing up steps of the shifted Collatz map by down steps. By Proposition 2.3(c), this is equivalent to the absence of an infinite simple directed path in $G_{\\langle\\varnothing,2P\\rangle}$, the graph with a down edge at every vertex and an up edge at every even vertex. An affirmative answer would imply that no orbit of the ordinary Collatz map diverges."
+        },
+        "zh": {
+          "statement": "正偶数集 $2P$ 是否强制有界？也就是说，对每个 $S\\subseteq 2P$，从任意正整数出发的轨道是否都有界？所问命题为\n$$\n\\forall S\\subseteq 2P,\\quad\\forall x\\in P,\\quad\n\\exists M\\in\\mathbb N_0,\\quad\\forall n\\in\\mathbb N_0,\\quad T_S^n(x)\\le M.\n$$",
+          "title": "偶数集是否强制有界（瓦西里耶夫问题 7.5）",
+          "value": "本题问的是，将平移后的科拉茨映射在任意选定位置的上升步改为下降步，是否仍能保证所有轨道有界。按命题 2.3(c)，这等价于图 $G_{\\langle\\varnothing,2P\\rangle}$ 中没有无限简单有向路径。该图保留每个顶点的下降边和每个偶数顶点的上升边。若答案为肯定，则通常的科拉茨映射没有发散轨道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oleg Vasilyev"
+        ],
+        "locator": "§7, Question 7.5 under “Families,” printed and PDF p. 33, “Is 2ℕ force-bounded?” Question 7.5 begins on p. 32.",
+        "path": "README.md",
+        "prior_credit": "Oleg Vasilyev posed the question and proved that trivially bounded sets are force-bounded (Proposition 3.2(c)). For the even-number family, he reports at most 2,466 reachable vertices per start up to 20,000 and analyses cycles with every vertex below four million.",
+        "revision": "a7c8784ea049b3e807cfdd2bdcb11ea6023445c4",
+        "sha256": "dafc910d8304d687fe2c7027775a72f3015f58012b797da3465624b6b1729c74"
+      },
+      "state": "preparing",
+      "target_digest": "ca7575031c516c296cd84be42cc52770af3f267903ddb4117e44f5b6bf2ae857"
+    }
+  }
 }
