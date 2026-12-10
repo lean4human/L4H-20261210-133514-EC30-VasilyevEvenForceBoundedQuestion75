@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P=\\{1,2,3,\\ldots\\}$ be the positive integers, $2P=\\{2k:k\\in P\\}$ the positive even integers, and $\\mathbb N_0=\\{0,1,2,\\ldots\\}$.",
+      "id": "positive-even-integers",
+      "lean_fragment": "def VasilyevQuestion75.evenPositives : Set ℕ := {x | 0 < x ∧ x % 2 = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U(x)=\\left\\lceil\\frac{3x}{2}\\right\\rceil",
+      "id": "up-step",
+      "lean_fragment": "def VasilyevQuestion75.U (x : ℕ) : ℕ := (3 * x + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D(x)=\\left\\lceil\\frac{x}{2}\\right\\rceil",
+      "id": "down-step",
+      "lean_fragment": "def VasilyevQuestion75.D (x : ℕ) : ℕ := (x + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T_S(x)=\n\\begin{cases}\nU(x) & x\\in S,\\\\\nD(x) & x\\notin S.\n\\end{cases}",
+      "id": "membership-rule",
+      "lean_fragment": "noncomputable def VasilyevQuestion75.T (S : Set ℕ) (x : ℕ) : ℕ := by\n  classical\n  exact if x ∈ S then VasilyevQuestion75.U x else VasilyevQuestion75.D x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $T_S^n$ for the $n$-fold iterate, with $T_S^0$ the identity.",
+      "id": "natural-time-iteration",
+      "lean_fragment": "∀ n : ℕ, (VasilyevQuestion75.T S)^[n] x ≤ M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a map on the positive integers, an orbit is eventually periodic exactly when its values are bounded above. The bound $M$ may depend on $S$ and $x$.",
+      "id": "eventual-periodicity-and-boundedness",
+      "lean_fragment": "    ∀ x : ℕ, 0 < x →\n      ∃ M : ℕ, ∀ n : ℕ, (VasilyevQuestion75.T S)^[n] x ≤ M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the set $2P$ of positive even integers force-bounded? In other words, does every $S\\subseteq 2P$ give a bounded orbit from every positive starting point? The proposition in question is\n$$\n\\forall S\\subseteq 2P,\\quad\\forall x\\in P,\\quad\n\\exists M\\in\\mathbb N_0,\\quad\\forall n\\in\\mathbb N_0,\\quad T_S^n(x)\\le M.\n$$",
+      "id": "even-family-proposition",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ S : Set ℕ, S ⊆ VasilyevQuestion75.evenPositives →\n    ∀ x : ℕ, 0 < x →\n      ∃ M : ℕ, ∀ n : ℕ, (VasilyevQuestion75.T S)^[n] x ≤ M",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a7c8784ea049b3e807cfdd2bdcb11ea6023445c4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the affirmative even-family subquestion using natural-number iteration. It expresses eventual periodicity by an orbitwise upper bound and preserves the universal scope over subsets and positive starting values.",
+      "credit": "Oleg Vasilyev posed the even-family question in arXiv:2611.20344v2, Question 7.5, page 33. His Proposition 3.2(c) covers trivially bounded sets, and page 32 reports finite computations for the even family.",
+      "motivation": "The positive-even family contains all maps obtained by changing selected up-steps of the shifted Collatz map into down-steps. Proposition 2.3 makes the question equivalent to the absence of an infinite simple directed path in the graph that keeps every down-edge and the up-edges at positive even vertices.",
+      "statement": "Is the set $2P$ of positive even integers force-bounded? In other words, does every $S\\subseteq 2P$ give a bounded orbit from every positive starting point? The proposition in question is\n$$\n\\forall S\\subseteq 2P,\\quad\\forall x\\in P,\\quad\n\\exists M\\in\\mathbb N_0,\\quad\\forall n\\in\\mathbb N_0,\\quad T_S^n(x)\\le M.\n$$",
+      "title": "Vasilyev’s Question 7.5 on whether the even numbers are force-bounded"
+    },
+    "zh": {
+      "contribution": "Lean 将偶数子问的肯定命题写成自然数迭代的轨道有界性，并保留对正偶数子集和正整数起点的全称量词。每条轨道的上界对应原文的最终周期条件。",
+      "credit": "Oleg Vasilyev 在 arXiv:2611.20344v2 第 33 页问题 7.5 提出偶数子问。命题 3.2(c) 处理平凡有界集，第 32 页报告偶数映射族的有限计算。",
+      "motivation": "从平移后的科拉茨映射出发，把任意选定的上升步改成下降步，就得到正偶数集所允许的映射族。命题 2.3 将本题化为图上是否没有无限简单有向路径。该图保留所有下降边及正偶数处的上升边。",
+      "statement": "正偶数集 $2P$ 是否强制有界？也就是说，对每个 $S\\subseteq 2P$，从任意正整数出发的轨道是否都有界？所问命题为\n$$\n\\forall S\\subseteq 2P,\\quad\\forall x\\in P,\\quad\n\\exists M\\in\\mathbb N_0,\\quad\\forall n\\in\\mathbb N_0,\\quad T_S^n(x)\\le M.\n$$",
+      "title": "偶数集是否强制有界（瓦西里耶夫问题 7.5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133514-EC30-VasilyevEvenForceBoundedQuestion75",
+  "review_scope": {
+    "boundary_cases": "The start one and the empty and full subsets are admissible. Both steps preserve positivity, and time zero forces the bound to include the starting value.",
+    "correspondence": {
+      "conclusion": "Each resulting orbit has some natural upper bound that works at all natural times. The resulting proposition answers the even-family question affirmatively.",
+      "correspondence": "The two arithmetic definitions compute the respective ceilings, positive starts stay positive, and finite range for a deterministic orbit is equivalent to eventual periodicity.",
+      "definitions": "The paper defines T S by the ceiling up-step and down-step on page 2. Page 8 defines force-boundedness by boundedness for every subset of B.",
+      "hypotheses": "The set S can be any subset of the positive even integers. The initial value can be any positive integer. The premises add no cutoff or regularity condition.",
+      "reviewer": "site-review-_W1MPJRRf5ron89gUkApwyOSxl-Dxc4tcoB9q04a7kY",
+      "scope": "This review covers the even-family subquestion on page 33. The arbitrary-set classification on page 32 and the odd-family existence question on page 33 have their own source coordinates.",
+      "source_statement": "The source is Oleg Vasilyev, arXiv:2611.20344v2, §7 Families, page 33, which asks whether the positive even integers are force-bounded."
+    },
+    "dependencies": "The frozen file imports Mathlib.Data.Set.Basic and Mathlib.Logic.Function.Iterate. Proposition 2.3 is used for the mathematical graph interpretation in the review.",
+    "domains": "The paper’s positive integers are the positive part of Lean ℕ. The positive-even predicate also tests remainder modulo two. Orbit bounds and indices use all of Lean ℕ.",
+    "nonvacuity": "The admitted pure down map and full even map already provide distinct dynamics. The bound must hold at every time on each trajectory separately.",
+    "preparer": "site-publication-a7c8784ea049b3e807cfdd2bdcb11ea6023445c4",
+    "reviewer": "site-review-_W1MPJRRf5ron89gUkApwyOSxl-Dxc4tcoB9q04a7kY",
+    "source_sha256": "dafc910d8304d687fe2c7027775a72f3015f58012b797da3465624b6b1729c74",
+    "target_digest": "ca7575031c516c296cd84be42cc52770af3f267903ddb4117e44f5b6bf2ae857"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleg Vasilyev"
+    ],
+    "locator": "§7, Question 7.5 under “Families,” printed and PDF p. 33, “Is 2ℕ force-bounded?” Question 7.5 begins on p. 32.",
+    "path": "README.md",
+    "prior_credit": "Oleg Vasilyev posed the question and proved that trivially bounded sets are force-bounded (Proposition 3.2(c)). For the even-number family, he reports at most 2,466 reachable vertices per start up to 20,000 and analyses cycles with every vertex below four million.",
+    "revision": "a7c8784ea049b3e807cfdd2bdcb11ea6023445c4",
+    "sha256": "dafc910d8304d687fe2c7027775a72f3015f58012b797da3465624b6b1729c74"
+  },
+  "source_digest": "dafc910d8304d687fe2c7027775a72f3015f58012b797da3465624b6b1729c74",
+  "sources": {
+    "README.md": {
+      "sha256": "dafc910d8304d687fe2c7027775a72f3015f58012b797da3465624b6b1729c74"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Basic\nimport Mathlib.Logic.Function.Iterate\n\nopen scoped Function\n\n/-- The even positive integers inside the natural numbers. -/\ndef VasilyevQuestion75.evenPositives : Set ℕ := {x | 0 < x ∧ x % 2 = 0}\n\n/-- The ceiling of three halves, written using natural number division. -/\ndef VasilyevQuestion75.U (x : ℕ) : ℕ := (3 * x + 1) / 2\n\n/-- The ceiling of one half, written using natural number division. -/\ndef VasilyevQuestion75.D (x : ℕ) : ℕ := (x + 1) / 2\n\n/-- Vasilyev's map goes up at the members of S and down elsewhere. -/\nnoncomputable def VasilyevQuestion75.T (S : Set ℕ) (x : ℕ) : ℕ := by\n  classical\n  exact if x ∈ S then VasilyevQuestion75.U x else VasilyevQuestion75.D x\n\n/-- The even-number question in Question 7.5 of arXiv:2611.20344v2, p. 33. -/\ndef wishpool_target_prop : Prop :=\n  ∀ S : Set ℕ, S ⊆ VasilyevQuestion75.evenPositives →\n    ∀ x : ℕ, 0 < x →\n      ∃ M : ℕ, ∀ n : ℕ, (VasilyevQuestion75.T S)^[n] x ≤ M\n",
+    "state": "preparing",
+    "target_digest": "ca7575031c516c296cd84be42cc52770af3f267903ddb4117e44f5b6bf2ae857"
+  },
+  "target_id": "proposition"
+}

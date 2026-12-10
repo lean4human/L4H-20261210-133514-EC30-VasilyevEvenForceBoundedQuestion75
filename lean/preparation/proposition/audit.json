@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero fails the positivity test despite having remainder zero. The number two belongs to the set, and the number one fails the parity test.",
+      "clause": "positive-even-integers",
+      "conclusion": "For each natural x, this predicate holds precisely when x is twice a positive integer, as required for the set that bounds admissible S.",
+      "definitions": "The paper uses the positive integers for ℕ. The manuscript calls them P, and Lean defines 2P by positivity and divisibility by two via remainder zero.",
+      "dependencies": "The encoding uses Mathlib sets, natural-number order and remainder modulo two. The equivalence follows from the definition of evenness and positivity.",
+      "hypotheses": "The final proposition assumes S is contained in evenPositives and separately assumes that the starting natural number is positive.",
+      "nonvacuity": "The empty set, the singleton containing two, and the whole set of positive even integers all satisfy the subset restriction.",
+      "quantifiers": "The even-set predicate applies pointwise to each natural number. The final proposition permits every subset of that predicate.",
+      "scope_and_credit": "The paper fixes the positive-integer domain on page 1. Vasilyev specializes the upper set B to its positive even integers on page 33.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For x = 2k the step returns 3k. For x = 2k+1 the standalone step returns 3k+2. The totalized value at zero lies outside the source domain.",
+      "clause": "up-step",
+      "conclusion": "The returned value is the integer ceiling of three halves of x, the up-step in Definition 1.1. It is positive for positive x.",
+      "definitions": "Natural division computes the floor of (3x+1)/2. For every integer m ≥ 0, the floor of (m+1)/2 equals the ceiling of m/2. Use m = 3x.",
+      "dependencies": "The correspondence uses only arithmetic and the parity computation of natural division by two.",
+      "hypotheses": "In the map T S, the up value is used at a current vertex x belonging to S. In this question such a vertex is a positive even integer.",
+      "nonvacuity": "With S equal to the singleton containing two and start two, the membership branch applies and the up-step sends two to three.",
+      "quantifiers": "The formula defines U at each positive input. Lean defines U on all natural inputs and each orbit relevant to the question starts positive.",
+      "scope_and_credit": "This is the up-step of Vasilyev’s Definition 1.1, equation (1.1), on page 2 of the fixed version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "D(1) = 1 and D(2) = 1. For every x ≥ 2 the step strictly decreases x, as stated after Definition 1.1.",
+      "clause": "down-step",
+      "conclusion": "The returned value agrees with the ceiling of half of x and is again positive for every positive x.",
+      "definitions": "Natural division computes the floor of (x+1)/2. For x even this is x/2, and for x odd it is (x+1)/2. Both are the ceiling of x/2.",
+      "dependencies": "The correspondence uses natural addition and division by two. Positive inputs satisfy x+1 ≥ 2, so their natural quotient is positive.",
+      "hypotheses": "The map uses the down value at each current x outside S. This includes all positive odd vertices and the even vertices omitted from that S.",
+      "nonvacuity": "Taking S empty gives the down-step at every vertex. Even with nonempty S, the down-step applies at one and all other odd vertices.",
+      "quantifiers": "The formula defines D on every positive input. It is available at each positive graph vertex in the family with no forced up-steps.",
+      "scope_and_credit": "This is the down-step in Vasilyev’s Definition 1.1 on page 2. The positive-integer iteration divides by two once per step.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When S is empty the map is D. With S equal to the positive even integers, the map takes U at every even vertex and D at every odd vertex.",
+      "clause": "membership-rule",
+      "conclusion": "Each choice of S defines one deterministic map, reused at every iterate. Both branch values keep a positive trajectory in the paper’s domain.",
+      "definitions": "Membership in the same fixed set S chooses the up value at x, and its complement chooses the down value. Both branch values match equation (1.1).",
+      "dependencies": "Lean uses classical decidability of membership to define the branch for arbitrary sets. The source also permits an arbitrary set of vertices.",
+      "hypotheses": "The source defines the map for S contained in the positive integers. The target subset hypothesis implies that source condition for every admissible S.",
+      "nonvacuity": "For S consisting of two, the value at two is three and the value at three is two, so both branches can occur in one positive orbit.",
+      "quantifiers": "The rule applies to any positive-integer subset S and any positive x in the source definition. The target restricts S to positive even integers.",
+      "scope_and_credit": "Vasilyev’s Definition 1.1 on page 2 chooses the step by membership of the current integer itself.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index starts at zero, so the first inequality is x ≤ M. The next index gives the value of the membership rule at x.",
+      "clause": "natural-time-iteration",
+      "conclusion": "The same upper bound M must dominate each value of the orbit, including its initial value.",
+      "definitions": "The Lean function iterate applies the single map T S n times to x. At n = 0 the function iterate is the identity.",
+      "dependencies": "Mathlib.Logic.Function.Iterate supplies function iteration. Closure under the two arithmetic steps identifies its restriction with positive-integer iteration.",
+      "hypotheses": "A positive initial value and the positivity of both branch values ensure that every indexed iterate lies in the paper’s positive-integer domain.",
+      "nonvacuity": "The schedule includes arbitrary natural times as well as time zero. The condition demands a bound even if a trajectory never repeats.",
+      "quantifiers": "After choosing S and the positive start x, the proposition chooses M and requires the inequality for every natural iteration index n.",
+      "scope_and_credit": "The iterate notation expresses the orbits of the map in Vasilyev’s Definition 1.1 and the discussion of boundedness on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fixed points are periodic with period one. An arbitrary finite prefix before a cycle is covered by taking the maximum over the prefix and the cycle.",
+      "clause": "eventual-periodicity-and-boundedness",
+      "conclusion": "The Lean numeric upper bound captures exactly the paper’s eventually periodic orbit condition, applied at every positive starting point.",
+      "definitions": "A bounded orbit lies in the finite interval from one to M. Repetition forces eventual periodicity under the deterministic map. An eventually periodic orbit has finite image.",
+      "dependencies": "The correspondence uses finiteness of natural intervals, repetition in a finite set and determinism of iteration.",
+      "hypotheses": "The argument uses a deterministic self-map of the positive integers. The Lean map gives that self-map on its positive part by closure of U and D.",
+      "nonvacuity": "For the admitted start one, every permitted S gives a constant orbit. An unbounded positive orbit from any admitted pair would falsify the universal claim.",
+      "quantifiers": "Each positive starting point in each admissible map gets its own bound, which precedes the universal quantifier over iteration times.",
+      "scope_and_credit": "This is the boundedness convention in the paragraph following the example orbits on page 2 of Vasilyev’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint subsets, the empty set and the full positive-even set, are included. The start one is allowed and the starting index is zero.",
+      "clause": "even-family-proposition",
+      "conclusion": "The declaration is the affirmative proposition. Its negation has a witness S contained in the positive evens and a positive x such that every proposed bound is exceeded at some time.",
+      "definitions": "Force-boundedness on page 8 means that T S is bounded for every S contained in B. Here B comprises every positive even integer.",
+      "dependencies": "This uses the maps of Definition 1.1 and the boundedness convention on page 2. Proposition 2.3(b)–(c) gives equivalent graph formulations on pages 7–8.",
+      "hypotheses": "Both subset and positivity conditions are implications under their universal quantifiers. There is no finiteness restriction on S or numerical cutoff on x.",
+      "nonvacuity": "The family contains the pure down map and the shifted Collatz map. The map for the full even set has the cycle from two to three and back.",
+      "quantifiers": "The order is every S contained in the positive evens, every positive x, some natural M depending on S and x, and every natural iterating time n.",
+      "scope_and_credit": "Vasilyev posed this even-family subquestion in Question 7.5 on page 33. The general classification of B begins on page 32 and has a separate scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d076dad5515d2f2f23313a1c2feca8cff23b0c9fbb08bf49567a3087bdcb7167",
+  "repository": "lean4human/L4H-20261210-133514-EC30-VasilyevEvenForceBoundedQuestion75",
+  "reviewer_operation": "site-review-_W1MPJRRf5ron89gUkApwyOSxl-Dxc4tcoB9q04a7kY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 33 asks whether the positive even integers are force-bounded. Pages 1 and 2 specify the positive domain, the two ceilings, membership branching and eventual periodicity. Page 8 expands force-boundedness to every subset of the chosen upper set. The frozen proposition therefore quantifies all positive even subsets and all positive starts, with one upper bound per orbit covering every time. The exact equivalent finite-range condition follows from repetition in a finite deterministic orbit. The separate question on page 32 asks for a classification of arbitrary upper sets B.",
+  "source_digest": "dafc910d8304d687fe2c7027775a72f3015f58012b797da3465624b6b1729c74",
+  "target_id": "proposition"
+}
